@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda Belajar Mandiri — Forex Trading (Pemula ke Mandiri)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --bg: #F5F2E8;
+  --bg-pattern: radial-gradient(circle at 12% 10%, rgba(122, 168, 126, 0.16), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(217, 167, 96, 0.16), transparent 38%),
+                radial-gradient(circle at 50% 90%, rgba(107, 158, 115, 0.12), transparent 45%);
+  --surface: #FCFBF6;
+  --surface-soft: #F1EFE4;
+  --surface-hover: #EAF1E6;
+  --border: #D5DFCE;
+  --border-strong: #B4C8AC;
+  --text: #203025;
+  --text-muted: #546658;
+  --primary: #2F6B48;
+  --primary-dark: #1F4E33;
+  --primary-soft: #E3F0E4;
+  --accent: #B87B44;
+  --accent-soft: #F9ECD9;
+  --danger: #B84A39;
+  --danger-soft: #FBEAE7;
+  --success: #2C7A4B;
+  --success-soft: #E2F4E8;
+  --warn: #A86B1A;
+  --warn-soft: #FDF2DC;
+  --shadow-sm: 0 4px 14px rgba(34, 58, 41, 0.06);
+  --shadow-md: 0 10px 28px rgba(34, 58, 41, 0.09);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #121A14;
+  --bg-pattern: radial-gradient(circle at 15% 10%, rgba(72, 130, 88, 0.18), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(212, 160, 84, 0.13), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(62, 110, 74, 0.15), transparent 45%);
+  --surface: #1A251D;
+  --surface-soft: #212F25;
+  --surface-hover: #27392C;
+  --border: #2D4033;
+  --border-strong: #3E5845;
+  --text: #E9F0E8;
+  --text-muted: #9FB2A3;
+  --primary: #72BA87;
+  --primary-dark: #8FD1A2;
+  --primary-soft: rgba(114, 186, 135, 0.16);
+  --accent: #E2A96B;
+  --accent-soft: rgba(226, 169, 107, 0.16);
+  --danger: #E88272;
+  --danger-soft: rgba(232, 130, 114, 0.16);
+  --success: #6FD195;
+  --success-soft: rgba(111, 209, 149, 0.16);
+  --warn: #F0C06E;
+  --warn-soft: rgba(240, 192, 110, 0.15);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  background-image: var(--bg-pattern);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Floating subtle leaves */
+.leaf-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0.35;
+}
+.leaf-particle {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  fill: var(--primary);
+  opacity: 0.28;
+  animation: driftLeaf 18s infinite ease-in-out;
+}
+.leaf-particle:nth-child(1) { top: 8%; left: 6%; animation-delay: 0s; width: 26px; }
+.leaf-particle:nth-child(2) { top: 22%; right: 8%; animation-delay: -5s; width: 20px; fill: var(--accent); }
+.leaf-particle:nth-child(3) { bottom: 18%; left: 10%; animation-delay: -9s; width: 24px; }
+.leaf-particle:nth-child(4) { bottom: 12%; right: 12%; animation-delay: -13s; width: 18px; fill: var(--accent); }
+@keyframes driftLeaf {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(16px, 22px) rotate(18deg); }
+}
+
+.app-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 20px 20px 72px;
+}
+
+/* Top Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), #5A9669);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-link {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+.nav-link:hover, .nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #3F8459);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(47, 107, 72, 0.24);
+}
+.btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.btn-soft {
+  background: var(--surface-soft);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-soft:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.btn-accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.btn-accent:hover { filter: brightness(0.97); }
+.btn-sm { padding: 7px 13px; font-size: 0.82rem; }
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+.theme-toggle:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+/* Cards & Surfaces */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 34px 0 16px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  margin: 0;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-sub {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.badge-green { background: var(--primary-soft); color: var(--primary); }
+.badge-amber { background: var(--accent-soft); color: var(--accent); }
+.badge-red { background: var(--danger-soft); color: var(--danger); }
+.badge-neutral { background: var(--surface-soft); color: var(--text-muted); }
+
+/* Hero Veranda with Anime Art */
+.hero-veranda {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 24px;
+  align-items: center;
+  background: linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--primary-soft) 55%, var(--surface)) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.hero-veranda::after {
+  content: "";
+  position: absolute;
+  right: -50px;
+  bottom: -50px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  line-height: 1.24;
+  margin: 12px 0 12px;
+  color: var(--text);
+}
+.hero-desc {
+  color: var(--text-muted);
+  margin: 0 0 18px;
+  font-size: 0.97rem;
+}
+.hero-art-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 4px solid var(--surface);
+  box-shadow: 0 14px 32px rgba(34, 58, 41, 0.16);
+  aspect-ratio: 16 / 10;
+  background: var(--primary-soft);
+}
+.hero-art-frame img,
+.hero-art-frame .hero-fallback-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-art-caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(24, 38, 28, 0.72);
+  backdrop-filter: blur(8px);
+  color: #F6F4EC;
+  padding: 8px 13px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Anime Companion Speech Bubble */
+.companion-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: color-mix(in srgb, var(--primary-soft) 55%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+  border-radius: var(--radius-md);
+  padding: 15px 18px;
+  margin: 16px 0;
+}
+.companion-avatar {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.companion-avatar svg { width: 100%; height: 100%; display: block; }
+.companion-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin-bottom: 3px;
+}
+.companion-text { margin: 0; font-size: 0.91rem; color: var(--text); }
+
+/* Progress Bar */
+.progress-track {
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), #63A873, var(--accent));
+  transition: width 0.45s cubic-bezier(.22,1,.36,1);
+}
+
+/* Live Session Clock Widget */
+.session-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+.session-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  transition: all 0.2s ease;
+}
+.session-card.open {
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.session-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  display: inline-block;
+}
+.session-card.open .dot {
+  background: var(--success);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 25%, transparent);
+}
+.mono { font-family: var(--font-mono); }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin: 14px 0;
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+}
+th, td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--surface-soft);
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: color-mix(in srgb, var(--surface-hover) 55%, transparent); }
+
+/* Formula & Callout Boxes */
+.formula-box {
+  background: var(--surface-soft);
+  border-left: 4px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+  padding: 13px 16px;
+  margin: 14px 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+.example-box {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+.example-box h4 {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Inputs */
+input[type="text"], input[type="number"], input[type="date"], select {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Footer */
+.footer {
+  margin-top: 56px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 860px) {
+  .hero-veranda { grid-template-columns: 1fr; padding: 20px; }
+  .session-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .session-grid { grid-template-columns: 1fr; }
+  .topbar-inner { padding: 10px 14px; }
+  .app-wrap { padding: 14px 14px 56px; }
+}
+
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--primary); margin-top: 2px; font-family: var(--font-mono); }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .unit-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .unit-card.active-unit {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 36%, var(--surface)) 0%, var(--surface) 45%);
+    }
+    .unit-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .unit-title { font-family: var(--font-serif); font-size: 1.12rem; margin: 8px 0 6px; line-height: 1.35; }
+    .unit-desc { font-size: 0.87rem; color: var(--text-muted); margin: 0 0 10px; }
+    .unit-detail-list { margin: 0; padding-left: 18px; font-size: 0.84rem; color: var(--text-muted); }
+    .unit-detail-list li { margin-bottom: 5px; }
+
+    /* Target Manager */
+    .target-form {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr 0.8fr auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .target-filters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .target-list { display: flex; flex-direction: column; gap: 9px; }
+    .target-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .target-item.done { opacity: 0.68; }
+    .target-item.done .target-title { text-decoration: line-through; }
+    .target-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .target-check { width: 19px; height: 19px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .target-title { font-weight: 600; font-size: 0.92rem; word-break: break-word; }
+    .target-sub { font-size: 0.77rem; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .icon-del {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .icon-del:hover { background: var(--danger-soft); }
+
+    /* Tools Directory */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .tool-link-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+    .tool-link-title { font-weight: 700; font-size: 0.93rem; color: var(--primary); }
+    .tool-link-desc { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+    details.pitfall-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-top: 18px;
+    }
+    details.pitfall-acc summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.pitfall-acc summary::after { content: "▾"; font-size: 1.1rem; color: var(--primary); }
+    details.pitfall-acc[open] summary::after { content: "▴"; }
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pitfall-item {
+      background: var(--surface-soft);
+      border-left: 3px solid var(--danger);
+      padding: 11px 13px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 860px) {
+      .units-grid, .tools-grid, .pitfall-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr; }
+      .target-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="leaf-bg" aria-hidden="true">
+    <svg class="leaf-particle" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+    <svg class="leaf-particle" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+    <svg class="leaf-particle" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+    <svg class="leaf-particle" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🌿</span>
+        <span>Komorebi FX — Belajar Mandiri</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#kurikulum" class="nav-link active">Kurikulum 6 Unit</a>
+        <a href="#sesi-wib" class="nav-link">Sesi WIB</a>
+        <a href="#target" class="nav-link">Target Belajar</a>
+        <a href="#alat" class="nav-link">Alat Praktik</a>
+        <a href="unit1.html" class="btn btn-primary btn-sm">Buka Unit 1 →</a>
+        <button id="themeToggle" class="theme-toggle" title="Ganti Mode Terang / Gelap" aria-label="Ganti Tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-wrap">
+    <!-- Hero Veranda -->
+    <section class="hero-veranda">
+      <div>
+        <span class="badge badge-green">🍃 Kurikulum Terbuka &amp; Objektif • Akun Demo</span>
+        <h1 class="hero-title">Forex Trading (Valuta Asing) — Dari Pemula Nol hingga Mandiri</h1>
+        <p class="hero-desc">
+          Ruang belajar tenang, terstruktur, dan bebas promosi broker. Bangun fondasi pasar OTC, regulasi resmi Indonesia, hitungan kontrak presisi, dan disiplin risiko maksimal 1% sebelum melangkah ke praktik akun demo.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="unit1.html" class="btn btn-primary">📖 Mulai Belajar Unit 1</a>
+          <a href="unit1.html#lab-praktik" class="btn btn-soft">🧮 Buka Kalkulator &amp; Lab</a>
+          <a href="#target" class="btn btn-accent">📝 Kelola Target</a>
+        </div>
+
+        <div class="companion-box" style="margin-top:18px; margin-bottom:0;">
+          <div class="companion-avatar"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="anime-avatar-svg" aria-label="Kawan Belajar Anime">
+  <defs>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DDF0DC"/>
+      <stop offset="100%" stop-color="#F7EFD8"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A382B"/>
+      <stop offset="100%" stop-color="#2E2219"/>
+    </linearGradient>
+    <linearGradient id="cardiganGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B9E73"/>
+      <stop offset="100%" stop-color="#4B7B54"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#bgSky)" stroke="#6B9E73" stroke-width="3"/>
+  <!-- Background leaves -->
+  <path d="M12 75 Q22 50 38 62 Q25 80 12 75Z" fill="#A5CCA0" opacity="0.65"/>
+  <path d="M108 72 Q96 48 82 62 Q94 78 108 72Z" fill="#92BE8D" opacity="0.65"/>
+  <circle cx="94" cy="28" r="8" fill="#FCE6A6" opacity="0.8"/>
+  <!-- Shoulders & sage cardigan -->
+  <path d="M22 114 C25 88 38 82 60 82 C82 82 95 88 98 114 Z" fill="url(#cardiganGrad)"/>
+  <path d="M46 83 L60 112 L74 83 Z" fill="#FBF7EE"/>
+  <path d="M51 82 L60 94 L69 82" fill="none" stroke="#D5C8B3" stroke-width="1.8"/>
+  <!-- Neck -->
+  <rect x="53" y="72" width="14" height="14" rx="5" fill="#F6D7BC"/>
+  <!-- Back hair -->
+  <path d="M29 54 C28 30 42 20 60 20 C78 20 92 30 91 54 C91 66 86 73 82 76 L38 76 C34 73 29 66 29 54Z" fill="url(#hairGrad)"/>
+  <!-- Ears -->
+  <ellipse cx="35" cy="57" rx="4.5" ry="6" fill="#F6D7BC"/>
+  <ellipse cx="85" cy="57" rx="4.5" ry="6" fill="#F6D7BC"/>
+  <!-- Face -->
+  <path d="M36 47 C36 33 46 28 60 28 C74 28 84 33 84 47 C84 65 73 77 60 77 C47 77 36 65 36 47Z" fill="#FDE5CE"/>
+  <!-- Blush -->
+  <ellipse cx="44" cy="61" rx="4.5" ry="2.5" fill="#F3A694" opacity="0.48"/>
+  <ellipse cx="76" cy="61" rx="4.5" ry="2.5" fill="#F3A694" opacity="0.48"/>
+  <!-- Eyes -->
+  <ellipse cx="49" cy="54" rx="4.2" ry="5.2" fill="#2E2219"/>
+  <ellipse cx="71" cy="54" rx="4.2" ry="5.2" fill="#2E2219"/>
+  <circle cx="47.5" cy="52" r="1.6" fill="#FFFFFF"/>
+  <circle cx="69.5" cy="52" r="1.6" fill="#FFFFFF"/>
+  <circle cx="50.5" cy="56" r="0.9" fill="#C49A6C"/>
+  <circle cx="72.5" cy="56" r="0.9" fill="#C49A6C"/>
+  <!-- Eyebrows -->
+  <path d="M44 45 Q49 43 54 45" fill="none" stroke="#3D2D22" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M66 45 Q71 43 76 45" fill="none" stroke="#3D2D22" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Nose & gentle smile -->
+  <path d="M60 57 L59 60" stroke="#D3A583" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M54 66 Q60 70 66 66" fill="none" stroke="#9B6249" stroke-width="2" stroke-linecap="round"/>
+  <!-- Front hair bangs -->
+  <path d="M32 49 C33 32 45 21 60 21 C76 21 88 32 88 49 C84 40 79 34 74 33 C73 41 69 45 64 46 C65 39 62 34 59 32 C56 41 51 46 44 47 C45 41 42 36 39 36 C36 40 34 44 32 49Z" fill="url(#hairGrad)"/>
+  <!-- Little sprout hair pin / leaf charm -->
+  <path d="M78 33 Q86 24 91 29 Q87 37 78 33Z" fill="#5D9B63"/>
+  <path d="M78 33 Q82 22 76 20 Q72 27 78 33Z" fill="#82BC7E"/>
+</svg></div>
+          <div>
+            <div class="companion-name">Sora • Kawan Belajar Hutan</div>
+            <p class="companion-text" id="companionGreeting">
+              Selamat datang di beranda belajarmu! Tarik napas pelan—kuasai Unit 1 sampai hitungan pip, margin, dan risiko 1% benar-benar mantap sebelum menyentuh grafik.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art-frame">
+        <img src="hero-anime.jpg" alt="Ilustrasi anime belajar tenang di beranda kayu bernuansa alam" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';" />
+        <div id="heroFallback" style="display:none; width:100%; height:100%;"><svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" class="hero-fallback-svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyMorning" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D8EED9"/>
+      <stop offset="55%" stop-color="#F6F1D5"/>
+      <stop offset="100%" stop-color="#FCE3B4"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9AC1A1"/>
+      <stop offset="100%" stop-color="#6F9F7C"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6A9C72"/>
+      <stop offset="100%" stop-color="#457551"/>
+    </linearGradient>
+    <linearGradient id="woodDesk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B98A5B"/>
+      <stop offset="100%" stop-color="#8C623B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#skyMorning)"/>
+  <!-- Sunbeams -->
+  <polygon points="560,0 800,0 800,320 430,450" fill="#FFF7D6" opacity="0.35"/>
+  <circle cx="670" cy="86" r="56" fill="#FFF4C2" opacity="0.75"/>
+  <!-- Misty mountains -->
+  <path d="M0 280 Q150 180 310 245 T620 215 T800 250 L800 450 L0 450Z" fill="url(#hillFar)" opacity="0.85"/>
+  <path d="M0 325 Q180 230 390 295 T800 265 L800 450 L0 450Z" fill="url(#hillMid)"/>
+  <!-- Wooden veranda pillars & beam -->
+  <rect x="0" y="0" width="800" height="32" fill="#6D4B30"/>
+  <rect x="34" y="0" width="28" height="450" fill="#7C5638"/>
+  <rect x="738" y="0" width="28" height="450" fill="#7C5638"/>
+  <!-- Hanging plants -->
+  <line x1="160" y1="32" x2="160" y2="85" stroke="#5A3F29" stroke-width="2.5"/>
+  <ellipse cx="160" cy="94" rx="34" ry="18" fill="#8B6342"/>
+  <circle cx="142" cy="84" r="18" fill="#4E8B5B"/>
+  <circle cx="165" cy="79" r="22" fill="#69A770"/>
+  <circle cx="182" cy="89" r="16" fill="#3D7249"/>
+  <path d="M138 98 Q128 135 142 155" stroke="#4E8B5B" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M174 102 Q188 138 176 164" stroke="#69A770" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Veranda railing -->
+  <rect x="62" y="290" width="676" height="14" fill="#8D6340"/>
+  <!-- Study desk -->
+  <polygon points="150,365 650,365 710,450 90,450" fill="url(#woodDesk)"/>
+  <!-- Notebook & tea cup on desk -->
+  <polygon points="415,382 525,382 540,425 405,425" fill="#FDF9F0" stroke="#D1C3AA" stroke-width="2"/>
+  <line x1="428" y1="396" x2="514" y2="396" stroke="#9CB79F" stroke-width="2"/>
+  <line x1="424" y1="408" x2="518" y2="408" stroke="#9CB79F" stroke-width="2"/>
+  <rect x="556" y="366" width="32" height="30" rx="6" fill="#F3EADF" stroke="#B79E83" stroke-width="2"/>
+  <path d="M568 358 Q562 346 570 338 M577 356 Q583 345 575 335" stroke="#FFFFFF" stroke-width="2.5" fill="none" opacity="0.8" stroke-linecap="round"/>
+  <!-- Anime student silhouette/character at desk -->
+  <g transform="translate(275, 165) scale(1.75)">
+    <path d="M22 114 C25 88 38 82 60 82 C82 82 95 88 98 114 Z" fill="#5D9267"/>
+    <path d="M46 83 L60 112 L74 83 Z" fill="#FBF7EE"/>
+    <rect x="53" y="72" width="14" height="14" rx="5" fill="#F6D7BC"/>
+    <path d="M29 54 C28 30 42 20 60 20 C78 20 92 30 91 54 C91 66 86 73 82 76 L38 76 C34 73 29 66 29 54Z" fill="#3B2B20"/>
+    <path d="M36 47 C36 33 46 28 60 28 C74 28 84 33 84 47 C84 65 73 77 60 77 C47 77 36 65 36 47Z" fill="#FDE5CE"/>
+    <ellipse cx="44" cy="61" rx="4" ry="2.2" fill="#F3A694" opacity="0.48"/>
+    <ellipse cx="76" cy="61" rx="4" ry="2.2" fill="#F3A694" opacity="0.48"/>
+    <ellipse cx="49" cy="54" rx="4" ry="5" fill="#2E2219"/>
+    <ellipse cx="71" cy="54" rx="4" ry="5" fill="#2E2219"/>
+    <circle cx="47.5" cy="52" r="1.5" fill="#FFFFFF"/>
+    <circle cx="69.5" cy="52" r="1.5" fill="#FFFFFF"/>
+    <path d="M54 66 Q60 70 66 66" fill="none" stroke="#9B6249" stroke-width="2" stroke-linecap="round"/>
+    <path d="M32 49 C33 32 45 21 60 21 C76 21 88 32 88 49 C84 40 79 34 74 33 C73 41 69 45 64 46 C65 39 62 34 59 32 C56 41 51 46 44 47 C45 41 42 36 39 36 C36 40 34 44 32 49Z" fill="#3B2B20"/>
+  </g>
+  <!-- Foreground leaves framing corners -->
+  <path d="M0 0 Q70 25 95 95 Q35 80 0 40Z" fill="#3B6D47" opacity="0.85"/>
+  <path d="M800 0 Q720 35 705 110 Q760 85 800 45Z" fill="#3B6D47" opacity="0.85"/>
+</svg></div>
+        <div class="hero-art-caption">
+          <span>☕ Beranda Belajar Tenang • Fokus Proses, Bukan Profit Instan</span>
+          <span class="mono" id="heroClockMini">--:-- WIB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress Overview -->
+    <section class="card" style="margin-top:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:1rem;">Progres Kurikulum Keseluruhan</strong>
+          <span style="color:var(--text-muted); font-size:0.86rem; margin-left:8px;" id="overallNote">Tersinkron otomatis dengan hasil belajar di Unit 1</span>
+        </div>
+        <span class="badge badge-green mono" id="overallPctBadge">0% Selesai</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="overallProgressBar" style="width:0%;"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill">
+          <div class="stat-label">Checklist Lulus Unit 1</div>
+          <div class="stat-val" id="statChecklist">0 / 8</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Skor Kuis Terbaik Unit 1</div>
+          <div class="stat-val" id="statQuiz">—</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Flashcard Dikuasai &amp; Target</div>
+          <div class="stat-val" id="statFlash">0 / 15</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Forex Market Sessions (WIB) -->
+    <section id="sesi-wib" class="card" style="margin-top:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div>
+          <h2 class="section-title" style="font-size:1.25rem;">🕒 Jam Sesi Pasar Forex Global (WIB • Real-Time)</h2>
+          <p class="section-sub" id="sessionStatusBanner">Memuat status pasar...</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="badge badge-amber mono" id="liveWibClock">--:--:-- WIB</span>
+          <div class="filter-pills">
+            <button class="pill-btn active" id="btnModeStd" onclick="setDstMode('std')">Standar (Nov–Mar)</button>
+            <button class="pill-btn" id="btnModeDst" onclick="setDstMode('dst')">DST (Mar–Okt)</button>
+          </div>
+        </div>
+      </div>
+      <div class="session-grid" id="sessionGrid"></div>
+    </section>
+
+    <!-- 6-Unit Curriculum Map -->
+    <section id="kurikulum">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🗺️ Arsitektur Kurikulum (6 Unit Berurutan)</h2>
+          <p class="section-sub">Kelulusan berbasis kompetensi terukur—selesaikan setiap indikator sebelum naik ke unit berikutnya.</p>
+        </div>
+        <span class="badge badge-neutral">100% Bebas Sinyal &amp; Promosi Broker</span>
+      </div>
+
+      <div class="units-grid">
+        <!-- Unit 1 -->
+        <article class="unit-card active-unit">
+          <div>
+            <div class="unit-meta">
+              <span class="badge badge-green">Unit 1 • Aktif</span>
+              <span class="badge badge-amber mono" id="u1CardPct">0% Checklist</span>
+            </div>
+            <h3 class="unit-title">Fondasi Pasar Forex, Mekanika Transaksi &amp; Manajemen Risiko Dasar</h3>
+            <p class="unit-desc">Menguasai struktur pasar OTC global, regulasi resmi Indonesia (BI Derivatif PUVA, OJK, BAPPEBTI), pembacaan kuotasi 5/3 desimal, biaya transaksi, margin, dan position sizing ≤1%.</p>
+            <ul class="unit-detail-list">
+              <li><strong>Prasyarat:</strong> Nol (aritmetika dasar: desimal, persentase, perbandingan).</li>
+              <li><strong>Fitur Tersedia:</strong> 4 Sub-modul lengkap, video YouTube, kalkulator 1%, 15 flashcard, 12 soal kuis, 8 checklist lulus.</li>
+            </ul>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="unit1.html" class="btn btn-primary" style="flex:1;">Masuk Modul Unit 1 →</a>
+            <a href="unit1.html#kuis-section" class="btn btn-soft">Kuis Unit 1</a>
+          </div>
+        </article>
+
+        <!-- Unit 2 -->
+        <article class="unit-card">
+          <div>
+            <div class="unit-meta">
+              <span class="badge badge-neutral">Unit 2 • Berikutnya</span>
+              <span class="badge badge-neutral">Prasyarat: Lulus Unit 1</span>
+            </div>
+            <h3 class="unit-title">Navigasi Platform &amp; Analisis Teknikal Berbasis Struktur Pasar</h3>
+            <p class="unit-desc">Mengoperasikan platform demo tanpa kesalahan pemicu Bid/Ask dan memetakan struktur pergerakan harga secara objektif tanpa kepadatan indikator.</p>
+            <ul class="unit-detail-list">
+              <li><strong>Topik:</strong> Order ticket demo, candlestick &amp; multi-timeframe, tren/ranging, Support–Resistance, MA/ATR/RSI terukur, false breakout.</li>
+              <li><strong>Indikator Lulus:</strong> Memetakan struktur, entri, dan invalidasi objektif pada minimal 3 pair Major di 2 timeframe.</li>
+            </ul>
+          </div>
+          <button class="btn btn-soft btn-sm" disabled style="opacity:0.65; cursor:not-allowed;">🔒 Selesaikan Unit 1 Terlebih Dahulu</button>
+        </article>
+
+        <!-- Unit 3 -->
+        <article class="unit-card">
+          <div>
+            <div class="unit-meta">
+              <span class="badge badge-neutral">Unit 3 • Roadmap</span>
+              <span class="badge badge-neutral">Prasyarat: Unit 1–2</span>
+            </div>
+            <h3 class="unit-title">Analisis Fundamental, Kebijakan Moneter &amp; Manajemen Risiko Berita</h3>
+            <p class="unit-desc">Memahami penggerak makroekonomi utama nilai tukar serta melindungi posisi dari lonjakan volatilitas dan pelebaran spread saat berita besar.</p>
+            <ul class="unit-detail-list">
+              <li><strong>Topik:</strong> Suku bunga bank sentral (The Fed, ECB, BoJ, BoE), CPI/PCE, NFP, PDB, risk-on/risk-off, kalender ekonomi WIB, protokol high-impact news.</li>
+              <li><strong>Indikator Lulus:</strong> Menyusun bias makro mingguan untuk ≥2 pair Major dan protokol defensif berita.</li>
+            </ul>
+          </div>
+          <button class="btn btn-soft btn-sm" disabled style="opacity:0.65; cursor:not-allowed;">⏳ Modul Segera Ditambahkan</button>
+        </article>
+
+        <!-- Unit 4 -->
+        <article class="unit-card">
+          <div>
+            <div class="unit-meta">
+              <span class="badge badge-neutral">Unit 4 • Roadmap</span>
+              <span class="badge badge-neutral">Prasyarat: Unit 1–3</span>
+            </div>
+            <h3 class="unit-title">Manajemen Risiko Lanjutan, Probabilitas &amp; Ekspektansi Matematis</h3>
+            <p class="unit-desc">Membangun perlindungan modal tingkat portofolio dan memahami sifat probabilistik kinerja strategi pada sampel besar.</p>
+            <ul class="unit-detail-list">
+              <li><strong>Topik:</strong> Expectancy &amp; R-multiple, losing streak &amp; asimetri drawdown, korelasi pair, batas rugi harian/mingguan, backtesting manual ≥50 transaksi.</li>
+              <li><strong>Indikator Lulus:</strong> Matriks risiko portofolio (≤1%/trade, ≤2% berkorelasi, ≤4%/minggu) &amp; simulasi 50 transaksi.</li>
+            </ul>
+          </div>
+          <button class="btn btn-soft btn-sm" disabled style="opacity:0.65; cursor:not-allowed;">⏳ Modul Segera Ditambahkan</button>
+        </article>
+
+        <!-- Unit 5 -->
+        <article class="unit-card">
+          <div>
+            <div class="unit-meta">
+              <span class="badge badge-neutral">Unit 5 • Roadmap</span>
+              <span class="badge badge-neutral">Prasyarat: Unit 1–4</span>
+            </div>
+            <h3 class="unit-title">Psikologi Trading, Bias Kognitif &amp; Penyusunan Trading Plan Tertulis</h3>
+            <p class="unit-desc">Mengenali pemicu kesalahan emosional serta merumuskan seluruh aturan analisis dan risiko ke dalam Trading Plan dan Trading Journal baku.</p>
+            <ul class="unit-detail-list">
+              <li><strong>Topik:</strong> Overconfidence, disposition effect, loss aversion, FOMO, revenge trading, Trading Plan 1 halaman, jurnal kuantitatif &amp; kualitatif.</li>
+              <li><strong>Indikator Lulus:</strong> 1 dokumen Trading Plan tertulis tanpa tafsir ganda &amp; templat jurnal otomatis.</li>
+            </ul>
+          </div>
+          <button class="btn btn-soft btn-sm" disabled style="opacity:0.65; cursor:not-allowed;">⏳ Modul Segera Ditambahkan</button>
+        </article>
+
+        <!-- Unit 6 -->
+        <article class="unit-card">
+          <div>
+            <div class="unit-meta">
+              <span class="badge badge-neutral">Unit 6 • Capstone Demo</span>
+              <span class="badge badge-neutral">Prasyarat: Unit 1–5</span>
+            </div>
+            <h3 class="unit-title">Uji Coba Terstruktur Akun Demo, Pengumpulan Sampel &amp; Audit Mandiri</h3>
+            <p class="unit-desc">Membuktikan konsistensi disiplin eksekusi dan mengevaluasi keunggulan statistik strategi pada kondisi harga real-time secara mandiri.</p>
+            <ul class="unit-detail-list">
+              <li><strong>Topik:</strong> Konfigurasi demo realistis (bukan $100.000 semu), forward testing 60–100 transaksi / ≥3 bulan, Rule Adherence Score ≥90%, audit per 20 transaksi.</li>
+              <li><strong>Indikator Lulus:</strong> 60–100 transaksi terdokumentasi, nol pelanggaran SL, max drawdown terjaga ≤10%, laporan audit objektif.</li>
+            </ul>
+          </div>
+          <button class="btn btn-soft btn-sm" disabled style="opacity:0.65; cursor:not-allowed;">⏳ Modul Segera Ditambahkan</button>
+        </article>
+      </div>
+
+      <!-- Expandable Regulator Reality & 8 Pitfalls -->
+      <details class="pitfall-acc">
+        <summary>⚠️ Realitas Statistik Regulator &amp; 8 Jebakan Umum Pemula (Wajib Baca Sebelum Mulai)</summary>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin:12px 0;">
+          Data resmi regulator membuktikan bahwa tanpa kendali risiko ketat, mayoritas akun ritel rugi: <strong>ESMA (74%–89%)</strong>, <strong>ASIC Report 828 Jan 2026 (68,4% rugi; naik dari 64% ke 76% saat frekuensi ≥50 posisi/bulan)</strong>, <strong>AMF Prancis (89,4%)</strong>, dan <strong>Satgas PASTI OJK (menghentikan 1.529 entitas keuangan ilegal sepanjang Jan–30 Nov 2026)</strong>. Hindari 8 jebakan berikut:
+        </p>
+        <div class="pitfall-grid">
+          <div class="pitfall-item"><strong>1. Entitas Ilegal &amp; Janji Profit Tetap:</strong> Pialang sah dilarang menjanjikan profit pasti atau menerima transfer ke rekening pribadi.</div>
+          <div class="pitfall-item"><strong>2. Salah Kaprah Leverage Tinggi:</strong> Leverage 1:500 hanya mengecilkan margin awal, tidak mengurangi kerugian per pip.</div>
+          <div class="pitfall-item"><strong>3. Overtrading &amp; Biaya Gesekan:</strong> Spread, komisi, dan swap terus menggerus modal setiap kali memaksakan entry.</div>
+          <div class="pitfall-item"><strong>4. Disposition Effect:</strong> Menutup profit terlalu cepat tapi membiarkan kerugian mengambang tanpa Stop Loss.</div>
+          <div class="pitfall-item"><strong>5. Geser SL &amp; Averaging Down:</strong> Menambah posisi saat rugi melipatgandakan risiko dan mempercepat Stop Out.</div>
+          <div class="pitfall-item"><strong>6. Tertukar Pip vs Point Platform:</strong> Di MT4/MT5 5-desimal, 150 points = 15 pips (bukan 150 pips—rawan salah risiko 10×).</div>
+          <div class="pitfall-item"><strong>7. Saldo Demo Tidak Realistis:</strong> Memakai saldo demo $100.000 merusak disiplin ukuran lot sejak awal latihan.</div>
+          <div class="pitfall-item"><strong>8. Berburu Indikator Sakti:</strong> Ganti metode saat kalah beruntun sebelum terkumpul sampel minimal 60–100 transaksi.</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Target Belajar Mandiri (CRUD + Backup) -->
+    <section id="target">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🌱 Target Belajar Mandiri</h2>
+          <p class="section-sub">Catat target harian atau mingguanmu. Tersimpan otomatis di browser dan bisa diekspor sebagai cadangan.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-soft btn-sm" onclick="exportProgressBackup()">⬇️ Export Backup (.json)</button>
+          <label class="btn btn-soft btn-sm" style="margin:0;">
+            ⬆️ Import Backup
+            <input type="file" accept=".json" onchange="importProgressBackup(event)" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <form class="target-form" id="targetForm">
+          <input type="text" id="targetTitle" placeholder="Contoh: Hafalkan 15 flashcard Unit 1 &amp; latihan 5 soal hitung" required />
+          <select id="targetCat">
+            <option value="Unit 1">Unit 1 — Fondasi</option>
+            <option value="Unit 2">Unit 2 — Teknikal</option>
+            <option value="Unit 3">Unit 3 — Fundamental</option>
+            <option value="Unit 4">Unit 4 — Risiko Lanjutan</option>
+            <option value="Unit 5">Unit 5 — Psikologi &amp; Plan</option>
+            <option value="Unit 6">Unit 6 — Audit Demo</option>
+            <option value="Umum">Target Umum</option>
+          </select>
+          <input type="date" id="targetDate" />
+          <button type="submit" class="btn btn-primary">+ Tambah</button>
+        </form>
+
+        <div class="target-filters">
+          <div class="filter-pills">
+            <button class="pill-btn active" onclick="setTargetFilter('all', this)">Semua</button>
+            <button class="pill-btn" onclick="setTargetFilter('active', this)">Belum Selesai</button>
+            <button class="pill-btn" onclick="setTargetFilter('done', this)">Selesai</button>
+          </div>
+          <span style="font-size:0.82rem; color:var(--text-muted);" id="targetCounter">0 target</span>
+        </div>
+
+        <div class="target-list" id="targetList"></div>
+      </div>
+    </section>
+
+    <!-- Quick Directory: Practice Tools & Official Regulators -->
+    <section id="alat">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧰 Direktori Alat Praktik &amp; Kanal Regulasi Resmi</h2>
+          <p class="section-sub">Kumpulan tautan alat hitung interaktif dan kanal pengecekan legalitas yang telah diaudit bebas paywall &amp; promosi.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <a class="tool-link-card" href="unit1.html#lab-praktik">
+          <span class="badge badge-green" style="width:fit-content;">Bawaan Web</span>
+          <span class="tool-link-title">🧮 Kalkulator 1% &amp; Simulator Stop Out</span>
+          <p class="tool-link-desc">Hitung lot aman (bulat ke bawah 0,01), RRR, breakeven win rate, used margin, dan jarak pip Stop Out langsung di halaman Unit 1.</p>
+        </a>
+        <a class="tool-link-card" href="https://www.bi.go.id/id/publikasi/peraturan/Pages/PADG_262025.aspx" target="_blank" rel="noopener">
+          <span class="badge badge-amber" style="width:fit-content;">Regulasi RI</span>
+          <span class="tool-link-title">🏛️ Bank Indonesia — PADG No. 26/2025</span>
+          <p class="tool-link-desc">Aturan teknis resmi Derivatif PUVA (valas), ukuran lot mikro/mini/reguler, dan segregasi dana 70% Kliring / 30% Pialang.</p>
+        </a>
+        <a class="tool-link-card" href="https://ojk.go.id/waspada-investasi/id/default.aspx" target="_blank" rel="noopener">
+          <span class="badge badge-amber" style="width:fit-content;">Regulasi RI</span>
+          <span class="tool-link-title">🛡️ OJK — Portal Waspada &amp; Satgas PASTI</span>
+          <p class="tool-link-desc">Cek daftar entitas ilegal &amp; lapor dugaan penipuan investasi (Kontak OJK 157 / WA 081-157-157-157).</p>
+        </a>
+        <a class="tool-link-card" href="https://ceklegalitas.bappebti.go.id/" target="_blank" rel="noopener">
+          <span class="badge badge-amber" style="width:fit-content;">Regulasi RI</span>
+          <span class="tool-link-title">✅ BAPPEBTI — Cek Legalitas Pialang</span>
+          <p class="tool-link-desc">Verifikasi nama badan hukum (PT) pialang berjangka komoditi resmi sebelum membuka akun demo atau transaksi.</p>
+        </a>
+        <a class="tool-link-card" href="https://www.investing.com/tools/market-hours" target="_blank" rel="noopener">
+          <span class="badge badge-neutral" style="width:fit-content;">Alat Praktik</span>
+          <span class="tool-link-title">🌍 Investing.com — Forex Market Hours</span>
+          <p class="tool-link-desc">Visualisasi jam sesi Sydney, Tokyo, London, dan New York otomatis dalam zona waktu WIB (GMT+7).</p>
+        </a>
+        <a class="tool-link-card" href="https://www.earnforex.com/position-size-calculator/" target="_blank" rel="noopener">
+          <span class="badge badge-neutral" style="width:fit-content;">Alat Praktik</span>
+          <span class="tool-link-title">📐 EarnForex — Position Size &amp; Pip</span>
+          <p class="tool-link-desc">Kalkulator pembanding lintas pasangan Major, JPY, dan Cross untuk verifikasi hitungan manualmu.</p>
+        </a>
+        <a class="tool-link-card" href="https://forexbasics.org/tools/" target="_blank" rel="noopener">
+          <span class="badge badge-neutral" style="width:fit-content;">Alat Praktik</span>
+          <span class="tool-link-title">📊 ForexBasics — Free Calculators</span>
+          <p class="tool-link-desc">Paket kalkulator gratis tanpa registrasi untuk margin, pip value, risk-reward, dan position sizing.</p>
+        </a>
+        <a class="tool-link-card" href="https://www.seputarforex.org/tools/" target="_blank" rel="noopener">
+          <span class="badge badge-neutral" style="width:fit-content;">Bahasa Indonesia</span>
+          <span class="tool-link-title">🧰 SeputarForex — Tools &amp; Kalkulator</span>
+          <p class="tool-link-desc">Kalkulator margin, money management, dan kamus forex A–Z dalam Bahasa Indonesia.</p>
+        </a>
+        <a class="tool-link-card" href="https://www.myfxbook.com/forex-calculators/position-size" target="_blank" rel="noopener">
+          <span class="badge badge-neutral" style="width:fit-content;">Alat Praktik</span>
+          <span class="tool-link-title">🔢 Myfxbook — Position Size Calculator</span>
+          <p class="tool-link-desc">Alat hitung lot dengan kurs pasar langsung untuk latihan rutin sebelum masuk akun demo.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>🌿 <strong>Komorebi FX — Web Belajar Mandiri</strong> • Disusun khusus untuk edukasi objektif menuju kemandirian akun demo. Bukan nasihat keuangan atau ajakan transaksi akun riil.</p>
+    </footer>
+  </main>
+
+  <script>
+    // ---- Theme Management ----
+    const THEME_KEY = 'komorebi_fx_theme';
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem(THEME_KEY, theme);
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    // ---- Sync Progress from Unit 1 ----
+    function loadProgressOverview() {
+      const checks = JSON.parse(localStorage.getItem('u1_checklist') || '[]');
+      const mastered = JSON.parse(localStorage.getItem('u1_flash_mastered') || '[]');
+      const bestQuiz = localStorage.getItem('u1_quiz_best');
+      const targets = JSON.parse(localStorage.getItem('fx_targets') || '[]');
+
+      const checkCount = checks.filter(Boolean).length;
+      const checkPct = Math.round((checkCount / 8) * 100);
+
+      document.getElementById('statChecklist').textContent = `${checkCount} / 8`;
+      document.getElementById('u1CardPct').textContent = `${checkPct}% Checklist`;
+      document.getElementById('statQuiz').textContent = bestQuiz !== null ? `${bestQuiz}%` : 'Belum';
+      const doneTargets = targets.filter(t => t.done).length;
+      document.getElementById('statFlash').textContent = `${mastered.length}/15 • ${doneTargets}/${targets.length}`;
+
+      // Overall weight for Unit 1 out of 6 units (displayed clearly as Unit 1 readiness + curriculum share)
+      const quizPart = bestQuiz !== null ? (Number(bestQuiz) >= 80 ? 1 : Number(bestQuiz) / 100) : 0;
+      const u1Score = Math.round(((checkCount / 8) * 0.65 + (mastered.length / 15) * 0.15 + quizPart * 0.20) * 100);
+      const curriculumPct = Math.round(u1Score / 6);
+
+      document.getElementById('overallProgressBar').style.width = `${u1Score}%`;
+      document.getElementById('overallPctBadge').textContent = `Unit 1: ${u1Score}% • Total 6 Unit: ${curriculumPct}%`;
+
+      const greet = document.getElementById('companionGreeting');
+      if (checkCount === 8 && Number(bestQuiz || 0) >= 80) {
+        greet.textContent = 'Luar biasa! Kamu sudah memenuhi seluruh 8 indikator kelulusan & skor kuis ≥80% di Unit 1. Fondasimu sangat kokoh untuk melangkah ke Unit 2!';
+      } else if (checkCount > 0 || mastered.length > 0 || bestQuiz !== null) {
+        greet.textContent = `Progres yang bagus! Checklist Unit 1 kamu sudah ${checkCount}/8 dan ${mastered.length}/15 flashcard dikuasai. Lanjutkan pelan-pelan tapi konsisten ya.`;
+      }
+    }
+
+    // ---- Live WIB Market Sessions ----
+    let dstMode = 'std';
+    const SESSIONS = {
+      std: [
+        { name: 'Sydney', start: 4, end: 13, pair: 'AUD, NZD', note: 'Volume awal pekan' },
+        { name: 'Tokyo', start: 7, end: 16, pair: 'USD/JPY, JPY', note: 'Pusat Asia (non-DST)' },
+        { name: 'London', start: 15, end: 24, pair: 'EUR/USD, GBP/USD', note: '~38% volume global' },
+        { name: 'New York', start: 20, end: 29, pair: 'USD Majors', note: '~19% volume global' }
+      ],
+      dst: [
+        { name: 'Sydney', start: 5, end: 14, pair: 'AUD, NZD', note: 'Volume awal pekan' },
+        { name: 'Tokyo', start: 7, end: 16, pair: 'USD/JPY, JPY', note: 'Pusat Asia (non-DST)' },
+        { name: 'London', start: 14, end: 23, pair: 'EUR/USD, GBP/USD', note: '~38% volume global' },
+        { name: 'New York', start: 19, end: 28, pair: 'USD Majors', note: '~19% volume global' }
+      ]
+    };
+
+    function setDstMode(mode) {
+      dstMode = mode;
+      document.getElementById('btnModeStd').classList.toggle('active', mode === 'std');
+      document.getElementById('btnModeDst').classList.toggle('active', mode === 'dst');
+      updateWibClock();
+    }
+
+    function fmtHour(h) {
+      const hh = ((h % 24) + 24) % 24;
+      return String(hh).padStart(2, '0') + ':00';
+    }
+
+    function isSessionOpen(hourFloat, start, end, dayOfWeek) {
+      // Forex closes Saturday morning ~04/05 WIB and opens Monday morning ~04/05 WIB
+      const rolloverH = dstMode === 'dst' ? 4 : 5;
+      if (dayOfWeek === 0) return false; // Minggu tutup
+      if (dayOfWeek === 6 && hourFloat >= rolloverH) return false; // Sabtu pagi setelah close NY
+      if (dayOfWeek === 1 && hourFloat < rolloverH) return false; // Senin sebelum Sydney open
+      if (end <= 24) {
+        return hourFloat >= start && hourFloat < end;
+      } else {
+        return hourFloat >= start || hourFloat < (end - 24);
+      }
+    }
+
+    function updateWibClock() {
+      const now = new Date();
+      // Convert to UTC+7 (WIB) reliably regardless of user device timezone
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const wib = new Date(utcMs + 7 * 3600000);
+      const hh = wib.getHours();
+      const mm = wib.getMinutes();
+      const ss = wib.getSeconds();
+      const day = wib.getDay();
+      const hFloat = hh + mm / 60;
+
+      const timeStr = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')} WIB`;
+      document.getElementById('liveWibClock').textContent = timeStr;
+      document.getElementById('heroClockMini').textContent = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')} WIB`;
+
+      const list = SESSIONS[dstMode];
+      const grid = document.getElementById('sessionGrid');
+      let londonOpen = false, nyOpen = false, anyOpen = false;
+
+      grid.innerHTML = list.map(s => {
+        const open = isSessionOpen(hFloat, s.start, s.end, day);
+        if (open) anyOpen = true;
+        if (s.name === 'London' && open) londonOpen = true;
+        if (s.name === 'New York' && open) nyOpen = true;
+        return `
+          <div class="session-card ${open ? 'open' : ''}">
+            <div class="session-top">
+              <span>${s.name}</span>
+              <span class="badge ${open ? 'badge-green' : 'badge-neutral'}"><span class="dot"></span> ${open ? 'BUKA' : 'TUTUP'}</span>
+            </div>
+            <div class="mono" style="font-size:0.86rem; margin:6px 0 3px; font-weight:600;">${fmtHour(s.start)} – ${fmtHour(s.end)} WIB</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${s.pair} • ${s.note}</div>
+          </div>
+        `;
+      }).join('');
+
+      const banner = document.getElementById('sessionStatusBanner');
+      if (!anyOpen) {
+        banner.innerHTML = '🌙 <strong>Pasar Forex Tutup (Akhir Pekan)</strong> — Waktu ideal untuk membaca materi, mengerjakan flashcard, dan latihan hitung tanpa gangguan grafik.';
+      } else if (londonOpen && nyOpen) {
+        banner.innerHTML = '✨ <strong>OVERLAP LONDON – NEW YORK AKTIF!</strong> Likuiditas terdalam dan spread paling ketat untuk pasangan Major.';
+      } else if (hh === 4 || (hh === 5 && mm < 15)) {
+        banner.innerHTML = '⚠️ <strong>Zona Rollover (~04:00–05:00 WIB):</strong> Likuiditas paling tipis, spread rawan melebar mendadak dan perhitungan swap harian terjadi.';
+      } else {
+        banner.innerHTML = '🍃 <strong>Pasar Sedang Aktif:</strong> Jendela paling efisien terjadi saat overlap London–New York (' + (dstMode === 'dst' ? '19:00–23:00 WIB' : '20:00–00:00 WIB') + ').';
+      }
+    }
+
+    // ---- Target Belajar Manager ----
+    const DEFAULT_TARGETS = [
+      { id: 1, title: 'Selesaikan baca Sub-modul 1.1 & cek 1 nama PT pialang di kanal resmi BI/OJK/BAPPEBTI', cat: 'Unit 1', date: '', done: false },
+      { id: 2, title: 'Kuasai seluruh 15 kartu Flashcard Unit 1 tanpa tertukar Pip vs Point', cat: 'Unit 1', date: '', done: false },
+      { id: 3, title: 'Raih skor minimal 80% pada 12 Soal Kuis Unit 1 dan akurasi 100% di 5 soal hitungan', cat: 'Unit 1', date: '', done: false }
+    ];
+    let targetFilter = 'all';
+
+    function getTargets() {
+      const raw = localStorage.getItem('fx_targets');
+      if (!raw) {
+        localStorage.setItem('fx_targets', JSON.stringify(DEFAULT_TARGETS));
+        return DEFAULT_TARGETS;
+      }
+      try { return JSON.parse(raw); } catch { return []; }
+    }
+    function saveTargets(list) {
+      localStorage.setItem('fx_targets', JSON.stringify(list));
+      renderTargets();
+      loadProgressOverview();
+    }
+    function setTargetFilter(f, btn) {
+      targetFilter = f;
+      document.querySelectorAll('#target .pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderTargets();
+    }
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function renderTargets() {
+      const list = getTargets();
+      const filtered = list.filter(t => targetFilter === 'all' ? true : targetFilter === 'done' ? t.done : !t.done);
+      const container = document.getElementById('targetList');
+      const doneCount = list.filter(t => t.done).length;
+      document.getElementById('targetCounter').textContent = `${doneCount} dari ${list.length} target selesai`;
+
+      if (!filtered.length) {
+        container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted); font-size:0.88rem;">Belum ada target di kategori ini. Tambahkan target belajarmu di atas 🌿</div>';
+        return;
+      }
+      container.innerHTML = filtered.map(t => `
+        <div class="target-item ${t.done ? 'done' : ''}">
+          <div class="target-left">
+            <input type="checkbox" class="target-check" ${t.done ? 'checked' : ''} onchange="toggleTarget(${t.id})" />
+            <div style="min-width:0;">
+              <div class="target-title">${escapeHtml(t.title)}</div>
+              <div class="target-sub">
+                <span class="badge badge-green" style="padding:2px 8px; font-size:0.72rem;">${escapeHtml(t.cat)}</span>
+                ${t.date ? `<span>📅 Tenggat: ${t.date}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <button class="icon-del" onclick="deleteTarget(${t.id})" title="Hapus target">✕</button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('targetForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('targetTitle').value.trim();
+      const cat = document.getElementById('targetCat').value;
+      const date = document.getElementById('targetDate').value;
+      if (!title) return;
+      const list = getTargets();
+      list.unshift({ id: Date.now(), title, cat, date, done: false });
+      saveTargets(list);
+      document.getElementById('targetTitle').value = '';
+      document.getElementById('targetDate').value = '';
+    });
+
+    function toggleTarget(id) {
+      const list = getTargets().map(t => t.id === id ? { ...t, done: !t.done } : t);
+      saveTargets(list);
+    }
+    function deleteTarget(id) {
+      const list = getTargets().filter(t => t.id !== id);
+      saveTargets(list);
+    }
+
+    // ---- Export / Import JSON Backup ----
+    function exportProgressBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        theme: localStorage.getItem(THEME_KEY) || 'light',
+        fx_targets: getTargets(),
+        u1_checklist: JSON.parse(localStorage.getItem('u1_checklist') || '[]'),
+        u1_flash_mastered: JSON.parse(localStorage.getItem('u1_flash_mastered') || '[]'),
+        u1_quiz_best: localStorage.getItem('u1_quiz_best')
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'komorebi-fx-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importProgressBackup(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.fx_targets)) localStorage.setItem('fx_targets', JSON.stringify(data.fx_targets));
+          if (Array.isArray(data.u1_checklist)) localStorage.setItem('u1_checklist', JSON.stringify(data.u1_checklist));
+          if (Array.isArray(data.u1_flash_mastered)) localStorage.setItem('u1_flash_mastered', JSON.stringify(data.u1_flash_mastered));
+          if (data.u1_quiz_best !== undefined && data.u1_quiz_best !== null) localStorage.setItem('u1_quiz_best', String(data.u1_quiz_best));
+          if (data.theme) applyTheme(data.theme);
+          renderTargets();
+          loadProgressOverview();
+          alert('Backup progres belajar berhasil dipulihkan!');
+        } catch {
+          alert('File backup tidak valid. Pastikan memilih file .json hasil Export.');
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    }
+
+    // Init
+    updateWibClock();
+    setInterval(updateWibClock, 1000);
+    renderTargets();
+    loadProgressOverview();
+  </script>
+</body>
+</html>
